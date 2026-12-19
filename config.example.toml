@@ -1,0 +1,32 @@
+[app]
+port = 8000
+# Prefer the default OS application data directory or a private path outside the source tree.
+# data_dir = "/absolute/path/to/local-data"
+
+[model]
+provider = "mock"
+# Set provider = "openai-compatible" to use a configured local server.
+# These example values refer to the local mock HTTP fixture.
+# base_url = "http://127.0.0.1:8011/v1"
+# model_id = "coach-fixture"
+# For oMLX over LAN, use its private IP and served model ID with allow_lan = true.
+# Use HTTPS for a remote model endpoint where supported.
+# This setting names an environment variable containing the token.
+# api_key_env = "COACH_OMLX_API_KEY"
+allow_lan = false
+timeout_seconds = 180
+temperature = 0.2
+max_tokens = 750
+structured_outputs = true
+
+[speech]
+backend = "disabled"
+# Set backend to "whisper.cpp" for local transcription or "mock" for simulated transcripts.
+# model = "/absolute/path/to/ggml-base.en.bin"
+# whisper_cli = "/absolute/path/to/whisper-cli"
+# ffmpeg = "ffmpeg"
+# timeout_seconds = 180
+# max_upload_bytes = 52428800
+# max_duration_seconds = 600
+# pause_seconds = 2
+# fillers = ["um", "uh", "erm", "you know"]

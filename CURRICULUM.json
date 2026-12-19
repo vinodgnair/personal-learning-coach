@@ -1,0 +1,708 @@
+{
+  "id": "ai-solutions-architect",
+  "version": "2.0",
+  "title": "AI Solutions Architect / Consultant",
+  "days": 7,
+  "minutes_per_day": 120,
+  "skills": [
+    {
+      "id": "narrative",
+      "title": "Professional narrative",
+      "day": 1,
+      "target_level": 5,
+      "priority": 3,
+      "prerequisites": [],
+      "diagnostic_question": "Explain your fit for a client-facing AI consulting role.",
+      "criteria": "Connect verified experience to role; distinguish AI exposure from delivery.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Professional narrative; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Connect verified experience to role; distinguish AI exposure from delivery.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "resume",
+      "title": "Resume defence",
+      "day": 1,
+      "target_level": 5,
+      "priority": 3,
+      "prerequisites": [
+        "narrative"
+      ],
+      "diagnostic_question": "Describe a major architecture decision from your inventory platform.",
+      "criteria": "Explain ownership, alternatives, constraints and verified outcomes.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Resume defence; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Explain ownership, alternatives, constraints and verified outcomes.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "domain",
+      "title": "Domain boundaries",
+      "day": 2,
+      "target_level": 5,
+      "priority": 2,
+      "prerequisites": [],
+      "diagnostic_question": "How would you partition an insurance configuration platform?",
+      "criteria": "Identify business capabilities, invariants and coupling.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Domain boundaries; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Identify business capabilities, invariants and coupling.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "integration",
+      "title": "Distributed integration",
+      "day": 2,
+      "target_level": 5,
+      "priority": 2,
+      "prerequisites": [
+        "domain"
+      ],
+      "diagnostic_question": "When would asynchronous messaging be inappropriate?",
+      "criteria": "Reason about latency, ordering, idempotency and failure.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Distributed integration; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Reason about latency, ordering, idempotency and failure.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "consistency",
+      "title": "Distributed consistency",
+      "day": 2,
+      "target_level": 5,
+      "priority": 2,
+      "prerequisites": [
+        "integration"
+      ],
+      "diagnostic_question": "A publish operation updates multiple services. What can fail?",
+      "criteria": "Explain state transitions, compensation and reconciliation.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Distributed consistency; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Explain state transitions, compensation and reconciliation.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "quality",
+      "title": "Quality attributes",
+      "day": 2,
+      "target_level": 5,
+      "priority": 2,
+      "prerequisites": [
+        "domain"
+      ],
+      "diagnostic_question": "How would you prioritize reliability versus cost?",
+      "criteria": "Connect measurable NFRs to design and operations.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Quality attributes; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Connect measurable NFRs to design and operations.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "security",
+      "title": "Security and tenancy",
+      "day": 2,
+      "target_level": 5,
+      "priority": 2,
+      "prerequisites": [
+        "domain"
+      ],
+      "diagnostic_question": "How would you isolate tenant data across services?",
+      "criteria": "Distinguish authentication, authorization and enforcement boundaries.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Security and tenancy; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Distinguish authentication, authorization and enforcement boundaries.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "ml",
+      "title": "ML and generative AI",
+      "day": 3,
+      "target_level": 3,
+      "priority": 2,
+      "prerequisites": [],
+      "diagnostic_question": "When would traditional ML be preferable to an LLM?",
+      "criteria": "Compare prediction, generation, data and evaluation.",
+      "transfer_prompt": "Generate an unseen customer scenario testing ML and generative AI; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Compare prediction, generation, data and evaluation.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "llm",
+      "title": "LLM mechanics and inference",
+      "day": 3,
+      "target_level": 4,
+      "priority": 2,
+      "prerequisites": [
+        "ml"
+      ],
+      "diagnostic_question": "Why does an LLM produce plausible but incorrect answers?",
+      "criteria": "Explain tokens, attention, autoregressive inference and limitations.",
+      "transfer_prompt": "Generate an unseen customer scenario testing LLM mechanics and inference; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Explain tokens, attention, autoregressive inference and limitations.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "context",
+      "title": "Context and model selection",
+      "day": 3,
+      "target_level": 4,
+      "priority": 2,
+      "prerequisites": [
+        "llm"
+      ],
+      "diagnostic_question": "What changes when context length increases?",
+      "criteria": "Reason about memory, latency, cost and relevant context.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Context and model selection; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Reason about memory, latency, cost and relevant context.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "embedding",
+      "title": "Embeddings and retrieval",
+      "day": 3,
+      "target_level": 4,
+      "priority": 2,
+      "prerequisites": [
+        "ml"
+      ],
+      "diagnostic_question": "Why might semantic search miss an exact product identifier?",
+      "criteria": "Explain similarity, lexical search and hybrid retrieval.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Embeddings and retrieval; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Explain similarity, lexical search and hybrid retrieval.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "adaptation",
+      "title": "Model adaptation",
+      "day": 3,
+      "target_level": 4,
+      "priority": 2,
+      "prerequisites": [
+        "llm",
+        "embedding"
+      ],
+      "diagnostic_question": "How would you choose prompting, RAG or fine-tuning?",
+      "criteria": "Distinguish knowledge freshness, behavior and training cost.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Model adaptation; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Distinguish knowledge freshness, behavior and training cost.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "rag",
+      "title": "RAG architecture",
+      "day": 4,
+      "target_level": 4,
+      "priority": 3,
+      "prerequisites": [
+        "context",
+        "embedding",
+        "adaptation"
+      ],
+      "diagnostic_question": "Design a knowledge assistant for changing internal documents.",
+      "criteria": "Cover ingestion, chunking, retrieval, generation and citations.",
+      "transfer_prompt": "Generate an unseen customer scenario testing RAG architecture; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Cover ingestion, chunking, retrieval, generation and citations.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "rag_security",
+      "title": "Secure AI retrieval",
+      "day": 4,
+      "target_level": 4,
+      "priority": 3,
+      "prerequisites": [
+        "rag",
+        "security"
+      ],
+      "diagnostic_question": "Where should document access control be enforced?",
+      "criteria": "Prevent unauthorized context, leakage and stale permissions.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Secure AI retrieval; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Prevent unauthorized context, leakage and stale permissions.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "agents",
+      "title": "Agents and workflows",
+      "day": 4,
+      "target_level": 4,
+      "priority": 3,
+      "prerequisites": [
+        "llm",
+        "integration"
+      ],
+      "diagnostic_question": "When is a deterministic workflow better than an agent?",
+      "criteria": "Compare autonomy, tools, state, retries and oversight.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Agents and workflows; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Compare autonomy, tools, state, retries and oversight.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "mcp",
+      "title": "Tool integration and MCP",
+      "day": 4,
+      "target_level": 3,
+      "priority": 3,
+      "prerequisites": [
+        "agents"
+      ],
+      "diagnostic_question": "What does MCP solve and what does it not solve?",
+      "criteria": "Distinguish protocol, orchestration, authorization and execution.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Tool integration and MCP; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Distinguish protocol, orchestration, authorization and execution.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "evaluation",
+      "title": "AI evaluation and operations",
+      "day": 4,
+      "target_level": 4,
+      "priority": 3,
+      "prerequisites": [
+        "rag",
+        "quality"
+      ],
+      "diagnostic_question": "How would you establish production readiness for a RAG system?",
+      "criteria": "Define datasets, retrieval/generation metrics, latency, cost and monitoring.",
+      "transfer_prompt": "Generate an unseen customer scenario testing AI evaluation and operations; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Define datasets, retrieval/generation metrics, latency, cost and monitoring.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "sdlc",
+      "title": "AI-assisted engineering",
+      "day": 5,
+      "target_level": 4,
+      "priority": 2,
+      "prerequisites": [
+        "agents"
+      ],
+      "diagnostic_question": "How would you introduce coding agents into a delivery team?",
+      "criteria": "Address context, specifications, review, testing and governance.",
+      "transfer_prompt": "Generate an unseen customer scenario testing AI-assisted engineering; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Address context, specifications, review, testing and governance.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "migration",
+      "title": "AI-assisted modernization",
+      "day": 5,
+      "target_level": 4,
+      "priority": 2,
+      "prerequisites": [
+        "sdlc",
+        "domain"
+      ],
+      "diagnostic_question": "How would you migrate legacy insurance rules and forms?",
+      "criteria": "Separate deterministic transformation, AI assistance and validation.",
+      "transfer_prompt": "Generate an unseen customer scenario testing AI-assisted modernization; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Separate deterministic transformation, AI assistance and validation.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "productivity",
+      "title": "Engineering productivity",
+      "day": 5,
+      "target_level": 4,
+      "priority": 2,
+      "prerequisites": [
+        "sdlc",
+        "evaluation"
+      ],
+      "diagnostic_question": "How would you establish whether coding agents improve delivery?",
+      "criteria": "Use baseline, quality, cycle time and confounders.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Engineering productivity; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Use baseline, quality, cycle time and confounders.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "discovery",
+      "title": "Customer discovery",
+      "day": 6,
+      "target_level": 5,
+      "priority": 3,
+      "prerequisites": [],
+      "diagnostic_question": "A customer wants an AI chatbot. What do you ask first?",
+      "criteria": "Clarify outcome, actors, data, constraints and success measures.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Customer discovery; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Clarify outcome, actors, data, constraints and success measures.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "selection",
+      "title": "Technology selection",
+      "day": 6,
+      "target_level": 5,
+      "priority": 3,
+      "prerequisites": [
+        "discovery",
+        "adaptation"
+      ],
+      "diagnostic_question": "How would you decide whether AI is needed at all?",
+      "criteria": "Compare non-AI alternatives, feasibility, risk and cost.",
+      "transfer_prompt": "Generate an unseen customer scenario testing Technology selection; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Compare non-AI alternatives, feasibility, risk and cost.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    },
+    {
+      "id": "roadmap",
+      "title": "PoC to production and handover",
+      "day": 6,
+      "target_level": 5,
+      "priority": 3,
+      "prerequisites": [
+        "selection",
+        "quality"
+      ],
+      "diagnostic_question": "How would you turn a successful AI PoC into a delivery plan?",
+      "criteria": "Define gates, scope, estimates, ownership and acceptance criteria.",
+      "transfer_prompt": "Generate an unseen customer scenario testing PoC to production and handover; change at least one material constraint and require a justified decision.",
+      "mastery_criteria": {
+        "1": "Accurate definition",
+        "2": "Explain purpose and mechanism",
+        "3": "Define gates, scope, estimates, ownership and acceptance criteria.",
+        "4": "Apply criteria independently in an unfamiliar scenario",
+        "5": "Defend alternatives and consequences under changed assumptions; corroborate with second independent scenario; handle edge case and teach back clearly"
+      }
+    }
+  ],
+  "days_plan": [
+    {
+      "day": 1,
+      "focus": "Diagnostic and resume",
+      "skill_ids": [
+        "narrative",
+        "resume"
+      ],
+      "minutes": {
+        "diagnostic": 60,
+        "narrative": 25,
+        "voice": 25,
+        "reflection": 10
+      }
+    },
+    {
+      "day": 2,
+      "focus": "Systems thinking",
+      "skill_ids": [
+        "domain",
+        "integration",
+        "consistency",
+        "quality",
+        "security"
+      ],
+      "minutes": {
+        "recall": 20,
+        "socratic": 35,
+        "application": 30,
+        "voice": 25,
+        "reflection": 10
+      }
+    },
+    {
+      "day": 3,
+      "focus": "AI foundations",
+      "skill_ids": [
+        "ml",
+        "llm",
+        "context",
+        "embedding",
+        "adaptation"
+      ],
+      "minutes": {
+        "recall": 20,
+        "socratic": 35,
+        "application": 30,
+        "voice": 25,
+        "reflection": 10
+      }
+    },
+    {
+      "day": 4,
+      "focus": "Enterprise AI",
+      "skill_ids": [
+        "rag",
+        "rag_security",
+        "agents",
+        "mcp",
+        "evaluation"
+      ],
+      "minutes": {
+        "recall": 20,
+        "socratic": 35,
+        "application": 30,
+        "voice": 25,
+        "reflection": 10
+      }
+    },
+    {
+      "day": 5,
+      "focus": "Agentic engineering",
+      "skill_ids": [
+        "sdlc",
+        "migration",
+        "productivity"
+      ],
+      "minutes": {
+        "recall": 20,
+        "socratic": 35,
+        "application": 30,
+        "voice": 25,
+        "reflection": 10
+      }
+    },
+    {
+      "day": 6,
+      "focus": "Consulting",
+      "skill_ids": [
+        "discovery",
+        "selection",
+        "roadmap"
+      ],
+      "minutes": {
+        "recall": 20,
+        "socratic": 35,
+        "application": 30,
+        "voice": 25,
+        "reflection": 10
+      }
+    },
+    {
+      "day": 7,
+      "focus": "Independent assessment",
+      "skill_ids": [
+        "narrative",
+        "resume",
+        "domain",
+        "integration",
+        "consistency",
+        "quality",
+        "security",
+        "ml",
+        "llm",
+        "context",
+        "embedding",
+        "adaptation",
+        "rag",
+        "rag_security",
+        "agents",
+        "mcp",
+        "evaluation",
+        "sdlc",
+        "migration",
+        "productivity",
+        "discovery",
+        "selection",
+        "roadmap"
+      ],
+      "minutes": {
+        "recall": 20,
+        "mock": 60,
+        "targeted_practice": 25,
+        "readiness": 15
+      }
+    }
+  ],
+  "voice_exercises": [
+    "Read aloud comfortably",
+    "Explain a familiar concept",
+    "Impromptu explanation",
+    "Timed interview response",
+    "Playback and optional comfort reflection"
+  ],
+  "review_policy": {
+    "incorrect": "same_session",
+    "assisted_days": 1,
+    "independent_days": 2,
+    "transfer_days": 3,
+    "repeated_mastery_days": 7,
+    "max_days": 14
+  },
+  "branches": [
+    {
+      "id": "branch-1",
+      "title": "Diagnostic and resume",
+      "skill_ids": [
+        "narrative",
+        "resume"
+      ]
+    },
+    {
+      "id": "branch-2",
+      "title": "Systems thinking",
+      "skill_ids": [
+        "domain",
+        "integration",
+        "consistency",
+        "quality",
+        "security"
+      ]
+    },
+    {
+      "id": "branch-3",
+      "title": "AI foundations",
+      "skill_ids": [
+        "ml",
+        "llm",
+        "context",
+        "embedding",
+        "adaptation"
+      ]
+    },
+    {
+      "id": "branch-4",
+      "title": "Enterprise AI",
+      "skill_ids": [
+        "rag",
+        "rag_security",
+        "agents",
+        "mcp",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "branch-5",
+      "title": "Agentic engineering",
+      "skill_ids": [
+        "sdlc",
+        "migration",
+        "productivity"
+      ]
+    },
+    {
+      "id": "branch-6",
+      "title": "Consulting",
+      "skill_ids": [
+        "discovery",
+        "selection",
+        "roadmap"
+      ]
+    }
+  ],
+  "learning_policy": {
+    "default_course_mode": "timeboxed",
+    "diagnostic_questions_per_branch": {
+      "min": 3,
+      "max": 5
+    },
+    "independent_checks_per_promotion": 2,
+    "delayed_unprompted_recall_required": true,
+    "delayed_recall_min_hours": 24,
+    "failed_attempts_before_explanation": {
+      "min": 2,
+      "max": 3
+    },
+    "confirmed_review_failure_level_delta": -1,
+    "level_5_requires": [
+      "edge_case",
+      "teach_back"
+    ],
+    "mastery_final_assessment": {
+      "questions_per_skill_min": 1,
+      "integrative_problems_min": 1
+    },
+    "unassessed": null
+  }
+}

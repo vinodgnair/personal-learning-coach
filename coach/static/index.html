@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Learning &amp; Interview Coach</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/journeys.js" defer></script>
+  <script src="/static/voice.js" defer></script>
+  <script src="/static/data.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/">Personal Learning &amp; Interview Coach</a>
+    <span id="model-badge">Local coach</span>
+  </header>
+  <main>
+    <p id="status" class="notice" role="status" hidden></p>
+    <section id="home" aria-labelledby="home-title">
+      <div class="intro">
+        <h1 id="home-title" tabindex="-1">AI Solutions Architect<br><em>&amp; Consultant</em></h1>
+        <p>Choose a branch for an independent diagnostic, then practise a skill based on your provisional placement.</p>
+        <label for="curriculum-select">Curriculum</label>
+        <select id="curriculum-select"></select>
+        <label for="branch">Curriculum branch</label>
+        <select id="branch"><option value="branch-1">Diagnostic and resume</option></select>
+        <div class="actions">
+          <button type="button" id="start" class="primary">Start diagnostic</button>
+        </div>
+      </div>
+      <details class="panel journey-panel">
+        <summary>Import curriculum</summary>
+        <form id="curriculum-import">
+          <label for="curriculum-file">Curriculum JSON file</label>
+          <input id="curriculum-file" type="file" accept=".json,application/json" required>
+          <div class="actions"><button class="secondary" type="submit">Import curriculum</button></div>
+        </form>
+      </details>
+      <details class="panel journey-panel">
+        <summary>Quick explanation or tutoring</summary>
+        <form id="intent-form">
+          <label for="intent-text">What would you like help with?</label>
+          <textarea id="intent-text" rows="3" required maxlength="4000"></textarea>
+          <div class="actions"><button type="submit" class="primary">Continue</button></div>
+        </form>
+        <div id="intent-choice" class="actions" hidden>
+          <span>Choose how to continue.</span>
+          <button type="button" id="intent-quick" class="secondary">Quick explanation</button>
+          <button type="button" id="intent-tutor" class="secondary">Start tutoring</button>
+        </div>
+        <p id="quick-answer" class="guidance" role="status" hidden></p>
+      </details>
+      <details class="panel journey-panel">
+        <summary>Courses and readiness</summary>
+        <form id="course-form">
+          <label for="course-mode">Course type</label>
+          <select id="course-mode">
+            <option value="timeboxed">Timeboxed interview preparation</option>
+            <option value="mastery">Mastery course</option>
+          </select>
+          <div class="actions"><button type="submit" class="secondary">Start course</button></div>
+        </form>
+        <div id="course-panel" hidden>
+          <label for="course-select">Current course</label>
+          <select id="course-select"></select>
+          <p id="course-day"></p>
+          <dl id="course-plan"></dl>
+          <p id="course-blockers"></p>
+          <ul id="course-blocker-list"></ul>
+          <div class="actions">
+            <button type="button" id="course-standalone" class="quiet">Work outside a course</button>
+            <button type="button" id="course-final" class="primary" hidden>Start final assessment</button>
+            <button type="button" id="course-finish" class="secondary" hidden>Finish preparation</button>
+          </div>
+          <div id="course-report"></div>
+        </div>
+      </details>
+      <details class="panel journey-panel">
+        <summary>Practice interview</summary>
+        <form id="interview-form">
+          <label for="interview-track">Interview format</label>
+          <select id="interview-track">
+            <option value="resume">Resume defence</option>
+            <option value="architecture">Architecture scenario</option>
+            <option value="discovery">Customer discovery</option>
+          </select>
+          <label for="interview-checkpoint">Feedback timing</label>
+          <select id="interview-checkpoint">
+            <option value="question">After each question</option>
+            <option value="session">After the interview</option>
+          </select>
+          <div class="actions"><button type="submit" class="primary">Start interview</button></div>
+        </form>
+        <details class="resume-sheet">
+          <summary>Resume and verified facts</summary>
+          <form id="resume-profile">
+            <label for="resume-file">Import a text or Markdown file</label>
+            <input id="resume-file" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown">
+            <label for="resume-text">Resume as plain text or Markdown</label>
+            <textarea id="resume-text" rows="5" maxlength="30000"></textarea>
+            <label for="resume-claims">Exact resume excerpts you confirm, one per line</label>
+            <textarea id="resume-claims" rows="3"></textarea>
+            <label class="checkbox"><input id="resume-confirm" type="checkbox"> I confirm these excerpts are accurate.</label>
+            <button type="submit" class="secondary">Save resume</button>
+          </form>
+        </details>
+      </details>
+      <section class="panel">
+        <button type="button" id="voice-practice" class="secondary">Voice practice</button>
+      </section>
+      <section id="saved" class="panel" hidden aria-labelledby="saved-title">
+        <h2 id="saved-title">Continue a session</h2>
+        <ul id="saved-list"></ul>
+      </section>
+      <section id="dashboard" class="panel" aria-labelledby="dashboard-title" hidden>
+        <div class="session-header">
+          <h2 id="dashboard-title">Learning progress</h2>
+          <button type="button" id="dashboard-refresh" class="secondary">Refresh progress</button>
+        </div>
+        <dl id="dashboard-summary"></dl>
+        <div id="recommendation"></div>
+        <div id="skill-map"></div>
+      </section>
+      <details class="panel journey-panel" id="local-data">
+        <summary>Local data and services</summary>
+        <div class="actions">
+          <a href="/api/export" download>Download state JSON</a>
+          <a href="/api/export?format=zip" download>Download backup with audio</a>
+          <button type="button" id="service-check" class="secondary">Check services</button>
+        </div>
+        <p id="service-result" role="status"></p>
+        <form id="state-import">
+          <label for="state-file">Restore state JSON</label>
+          <input type="file" id="state-file" accept=".json,application/json" required>
+          <div class="actions"><button type="submit" class="secondary">Preview restore</button></div>
+          <div id="state-preview" hidden>
+            <p id="state-summary" role="status"></p>
+            <p>Restoring replaces local sessions, progress, resume, and recordings. The ZIP backup keeps copies of your audio separately.</p>
+            <label class="checkbox"><input type="checkbox" id="state-confirm"> Replace my local data with this state.</label>
+            <button type="button" id="state-restore" class="primary" disabled>Restore state</button>
+          </div>
+        </form>
+        <details id="attempt-history">
+          <summary>Manage attempts</summary>
+          <div id="attempt-list"></div>
+          <div class="actions">
+            <button type="button" class="secondary" id="attempt-prev" hidden>Previous attempts</button>
+            <button type="button" class="secondary" id="attempt-next" hidden>More attempts</button>
+          </div>
+        </details>
+        <details id="erase-panel">
+          <summary>Delete local data</summary>
+          <form id="erase-data">
+            <label for="erase-confirm">Type DELETE to clear all local history, recordings, and imported curricula.</label>
+            <input id="erase-confirm" required pattern="DELETE" autocomplete="off">
+            <button type="submit" class="quiet">Delete all local data</button>
+          </form>
+        </details>
+        <p id="data-result" role="status"></p>
+      </details>
+    </section>
+
+    <section id="session" class="panel" hidden aria-labelledby="session-title">
+      <div class="session-header">
+        <div>
+          <p id="progress" class="mode"></p>
+          <h1 id="session-title" tabindex="-1"></h1>
+        </div>
+        <time id="timer" role="timer" aria-label="Diagnostic time remaining" hidden></time>
+      </div>
+      <section id="placement" hidden aria-label="Provisional diagnostic results">
+        <dl id="placement-list"></dl>
+        <form id="choose-skill">
+          <label for="skill">Starting skill</label>
+          <select id="skill"></select>
+          <button type="submit" class="primary">Start learning</button>
+        </form>
+      </section>
+
+      <section id="turn" aria-labelledby="question" hidden>
+        <div id="turn-progress" class="guidance" aria-live="polite" hidden></div>
+        <div id="feedback" class="feedback" aria-live="polite" hidden></div>
+        <p id="guidance" class="guidance" hidden></p>
+        <h2 id="question" tabindex="-1"></h2>
+        <form id="answer-form">
+          <label for="answer">Your answer</label>
+          <textarea id="answer" rows="7" maxlength="20000"></textarea>
+          <details id="artifact-panel" hidden>
+            <summary>Submit a practical artifact</summary>
+            <label for="artifact-kind">Artifact format</label>
+            <select id="artifact-kind">
+              <option value="text">Text</option>
+              <option value="code">Code</option>
+              <option value="diagram">Diagram description</option>
+            </select>
+            <label for="artifact-text">Artifact content</label>
+            <textarea id="artifact-text" rows="5" maxlength="20000"></textarea>
+          </details>
+          <div id="answer-actions" class="actions">
+            <button type="submit" id="submit" class="primary">Submit answer</button>
+            <button type="button" id="save" class="secondary">Save draft</button>
+            <button type="button" id="cancel-evaluation" class="quiet" hidden>Cancel evaluation</button>
+          </div>
+        </form>
+        <details id="manual-review" hidden>
+          <summary>Manual review notes</summary>
+          <label for="manual-note">Your notes on this answer</label>
+          <textarea id="manual-note" maxlength="4000" rows="3"></textarea>
+          <button type="button" id="save-note" class="secondary">Save note</button>
+        </details>
+        <blockquote id="submitted-answer" hidden></blockquote>
+        <div class="actions">
+          <button type="button" id="voice-answer" class="secondary">Record or review audio</button>
+          <button type="button" id="next" class="primary" hidden>Next question</button>
+          <button type="button" id="hint" class="secondary" hidden>Hint</button>
+          <button type="button" id="explain" class="secondary" hidden>Just tell me</button>
+          <button type="button" id="skip" class="quiet" hidden>Skip</button>
+          <button type="button" id="timebox" class="secondary" hidden>Show placement</button>
+        </div>
+      </section>
+      <section id="session-report" aria-label="Assessment report" hidden></section>
+      <button type="button" id="voice-session" class="secondary" hidden>Review session recordings</button>
+      <details id="commands" class="journey-panel" hidden>
+        <summary>Learner commands</summary>
+        <div class="actions">
+          <button type="button" id="command-progress" class="secondary">Show progress</button>
+          <button type="button" id="command-harder" class="secondary">Harder</button>
+          <button type="button" id="command-easier" class="secondary">Easier</button>
+          <button type="button" id="command-save" class="secondary">Save state</button>
+        </div>
+        <p id="command-result" role="status"></p>
+        <div id="command-map"></div>
+      </details>
+      <div class="session-footer actions">
+        <button type="button" id="pause" class="secondary">Save and exit</button>
+        <button type="button" id="resume" class="primary" hidden>Resume session</button>
+        <button type="button" id="complete" class="quiet">Finish session</button>
+        <button type="button" id="home-button" class="secondary" hidden>Return to home</button>
+      </div>
+    </section>
+    <form id="resume-state-form" class="panel journey-panel">
+      <label for="resume-state">Resume from a saved session ID</label>
+      <input id="resume-state" type="text" maxlength="36" required>
+      <div class="actions"><button type="submit" class="secondary">Resume saved session</button></div>
+    </form>
+  </main>
+  <dialog id="voice-dialog" aria-labelledby="voice-title">
+    <div class="session-header">
+      <h2 id="voice-title" tabindex="-1">Voice recording</h2>
+      <button type="button" id="voice-close" class="secondary">Close</button>
+    </div>
+    <section id="voice-capture" hidden>
+      <div id="voice-exercise-panel" hidden>
+        <label for="voice-exercise">Exercise</label>
+        <select id="voice-exercise"></select>
+        <p id="voice-prompt"></p>
+        <label for="voice-before">Comfort before speaking (optional, 1–5)</label>
+        <input type="number" id="voice-before" min="1" max="5">
+      </div>
+      <label class="checkbox"><input type="checkbox" id="voice-consent"> Allow microphone recording and local storage.</label>
+      <div class="actions">
+        <button type="button" id="voice-record" class="primary" disabled>Record</button>
+        <button type="button" id="voice-stop" class="primary" hidden>Stop recording</button>
+        <button type="button" id="voice-upload-retry" class="secondary" hidden>Retry saving recording</button>
+      </div>
+      <p id="voice-service"></p>
+    </section>
+    <p id="voice-status" role="status"></p>
+    <label id="voice-history-label" for="voice-history" hidden>Saved recordings</label>
+    <select id="voice-history" hidden></select>
+    <section id="voice-review" hidden aria-label="Recording review">
+      <audio id="voice-playback" controls preload="metadata"></audio>
+      <p id="voice-job-status" role="status"></p>
+      <div class="actions">
+        <button type="button" id="voice-cancel" class="quiet" hidden>Cancel analysis</button>
+        <button type="button" id="voice-retry" class="secondary" hidden>Retry analysis</button>
+      </div>
+      <details id="voice-original" hidden>
+        <summary>Original transcript</summary>
+        <p id="voice-raw"></p>
+      </details>
+      <div id="voice-editor" hidden>
+        <label for="voice-transcript">Corrected transcript</label>
+        <textarea id="voice-transcript" rows="5" maxlength="20000"></textarea>
+        <div id="voice-comfort" hidden>
+          <label for="voice-after">Comfort after speaking (optional, 1–5)</label>
+          <input type="number" id="voice-after" min="1" max="5">
+        </div>
+        <div class="actions">
+          <button type="button" id="voice-save" class="secondary">Save transcript</button>
+          <button type="button" id="voice-use" class="primary" hidden>Use as answer</button>
+        </div>
+      </div>
+      <details id="voice-metrics" hidden>
+        <summary>Estimated speech metrics</summary>
+        <dl id="voice-measurements"></dl>
+        <p>Pauses and speech time use audio level estimates. Word rate and filler counts depend on transcript accuracy. Relative volume uses digital full scale.</p>
+      </details>
+      <button type="button" id="voice-delete" class="quiet" hidden>Delete recording</button>
+    </section>
+  </dialog>
+  <dialog id="skill-dialog" aria-labelledby="skill-title">
+    <div class="session-header">
+      <h2 id="skill-title" tabindex="-1"></h2>
+      <form method="dialog"><button type="submit" class="secondary">Close</button></form>
+    </div>
+    <p id="skill-status" role="status"></p>
+    <p id="skill-summary"></p>
+    <div id="evidence-list"></div>
+    <form id="override-form" hidden>
+      <h3>Correct assessment</h3>
+      <label for="override-outcome">Result</label>
+      <select id="override-outcome">
+        <option value="demonstrated">Demonstrated understanding</option>
+        <option value="practice">Needs practice</option>
+        <option value="clarify">Needs clarification</option>
+      </select>
+      <label for="override-level">Demonstrated level</label>
+      <input id="override-level" type="number" min="0" max="5" value="0" required>
+      <label for="override-quote">Supporting quote from the original answer (optional)</label>
+      <input id="override-quote" type="text" maxlength="500">
+      <label for="override-note">Reason for the correction</label>
+      <textarea id="override-note" rows="3" required maxlength="1000"></textarea>
+      <div class="actions">
+        <button type="submit" class="primary">Save correction</button>
+        <button type="button" id="cancel-override" class="secondary">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
