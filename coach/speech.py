@@ -116,6 +116,28 @@ def text_metrics(text, duration, fillers):
     return {"words": len(tokens), "wpm": round(len(tokens) * 60 / duration, 1), "fillers": counts}
 
 
+def canonical_pcm(source, destination, max_duration_seconds):
+    with wave.open(str(source), "rb") as audio:
+        if (audio.getnchannels(), audio.getsampwidth(), audio.getframerate()) != (1, 2, RATE):
+            return False
+        frames = audio.getnframes()
+        if not frames or frames > max_duration_seconds * RATE:
+            raise ValueError("The recording is empty or exceeds the duration limit.")
+        # Regenerate the WAV container with only a PCM header and samples.
+        # Third-party transcription decoders should not receive uploaded metadata chunks.
+        with wave.open(str(destination), "wb") as output:
+            output.setparams((1, 2, RATE, frames, "NONE", "not compressed"))
+            remaining = frames
+            while remaining:
+                count = min(remaining, RATE)
+                samples = audio.readframes(count)
+                if len(samples) != count * 2:
+                    raise ValueError("The audio is incomplete.")
+                output.writeframesraw(samples)
+                remaining -= count
+    return True
+
+
 class Speech:
     def __init__(self, db: Database, config: SpeechConfig, inference_lock, *, model_key_env=None):
         self.db = db
@@ -314,21 +336,23 @@ class Speech:
         original = self.path(row)
         if row["mime"] == "audio/wav":
             try:
-                with wave.open(str(original), "rb") as audio:
-                    if (audio.getnchannels(), audio.getsampwidth(), audio.getframerate()) == (1, 2, RATE):
-                        shutil.copyfile(original, pcm)
-                        return
+                if canonical_pcm(original, pcm, self.config.max_duration_seconds):
+                    return
             except (wave.Error, EOFError) as error:
                 raise ValueError("The recording could not be decoded. Record again or type your answer.") from error
         ffmpeg = shutil.which(self.config.ffmpeg)
         if not ffmpeg:
             raise ValueError("Install FFmpeg for this recording format, or enter your answer as text.")
+        decoded = pcm.with_name("decoded.wav")
         self.run_tool([
             ffmpeg, "-nostdin", "-v", "error", "-xerror", "-protocol_whitelist", "file",
             "-f", FORMATS[row["mime"]][1], "-i", str(original.resolve()), "-map", "0:a:0",
+            "-map_metadata", "-1", "-map_chapters", "-1",
             "-t", str(self.config.max_duration_seconds + 0.1), "-ac", "1", "-ar", str(RATE),
-            "-c:a", "pcm_s16le", str(pcm.resolve()),
+            "-c:a", "pcm_s16le", str(decoded.resolve()),
         ], cancelled, "The recording could not be decoded. Record again or type your answer.")
+        if not canonical_pcm(decoded, pcm, self.config.max_duration_seconds):
+            raise ValueError("Audio must be normalized to 16 kHz mono PCM")
 
     def transcribe(self, pcm, cancelled):
         if self.config.backend == "disabled":

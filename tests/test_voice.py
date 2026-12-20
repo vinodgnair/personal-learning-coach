@@ -123,6 +123,27 @@ def test_upload_limits_silence_corruption_and_standalone_practice(tmp_path):
                 assert db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] == 0
 
 
+def test_transcription_receives_canonical_pcm_without_uploaded_metadata(tmp_path, monkeypatch):
+    pcm = wav((1, 3000))
+    payload = b"untrusted metadata"
+    chunk = b"bext" + struct.pack("<I", len(payload)) + payload
+    if len(payload) % 2:
+        chunk += b"\x00"
+    original = pcm[:4] + struct.pack("<I", len(pcm) - 8 + len(chunk)) + pcm[8:12] + chunk + pcm[12:]
+    inputs = []
+
+    def record_pcm(self, path, cancelled):
+        inputs.append(path.read_bytes())
+        return "A fixture transcript."
+
+    monkeypatch.setattr(Speech, "transcribe", record_pcm)
+    with browser(tmp_path) as client:
+        recording = finished(client, upload(client, "/voice?exercise=read", original))
+        assert recording["status"] == "transcript_ready"
+        assert inputs == [pcm]
+        assert client.get(f"/api/recordings/{recording['id']}/audio").content == original
+
+
 def test_failure_retry_and_cancel_preserve_audio(tmp_path, monkeypatch):
     original = Speech.transcribe
     entered, release = Event(), Event()

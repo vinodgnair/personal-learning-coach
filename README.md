@@ -47,7 +47,9 @@ If the environment was created with an installed `uv`, you can use `uv pip sync 
 
 Open **Voice practice** to try the microphone and practise speaking, or use **Record or review audio** on a session question. Grant microphone permission, select **Record**, then stop and replay. Review or correct the transcript before choosing **Use as answer**. Submit the answer separately when ready. You can type directly if the microphone or transcription is unavailable. Recording review includes optional estimated speech metrics and lets you delete individual recordings.
 
-For macOS, install FFmpeg and CMake from your trusted package manager and build the local Whisper CLI from an approved upstream release. Select and verify the release, artifact hashes or signatures, and security advisories before building or running downloaded code. Keep the checkout and model files outside this repository. The example uses the English-only GGML base model. [whisper.cpp setup and supported models](https://github.com/ggml-org/whisper.cpp#quick-start)
+For macOS, install FFmpeg and CMake from your trusted package manager and build the local Whisper CLI from an approved upstream release. Select and verify the release, artifact hashes or signatures, and security advisories before building or running downloaded code. Keep the checkout and model files outside the tracked source tree, such as in the ignored `local/` directory. The example uses the English-only GGML base model. [whisper.cpp setup and supported models](https://github.com/ggml-org/whisper.cpp#quick-start)
+
+For the verified Apple Silicon integration, see the [macOS native integration record](IMPLEMENTATION_STATUS.md#verified-macos-native-integration-2026-12-19), which documents the exact restricted FFmpeg build, Whisper CLI build, model hashes and outstanding native dependency advisories. The verified local installation uses the Git-ignored `local/` directory.
 
 ```sh
 brew install ffmpeg cmake
