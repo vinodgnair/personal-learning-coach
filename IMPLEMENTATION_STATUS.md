@@ -114,6 +114,11 @@ Verification used the release's bundled public JFK audio sample, an AAC/M4A fixt
 
 #### Acceptance testing
 
+Use the [physical voice acceptance worksheet](docs/MILESTONE_4_ACCEPTANCE.md)
+to execute and record these checks. On 2026-12-20, Graphify confirmed the code
+graph was current. Physical microphone/browser checks remain pending; automated
+fixtures do not establish physical-device acceptance.
+
 - [ ] Record with a physical microphone in a supported macOS browser, after explicit consent, and play back the original recording.
 - [ ] Exercise FFmpeg decoding of the browser's actual recording format and generate a transcript using the real Whisper model.
 - [ ] Review and correct the transcript, preserving raw and corrected text separately. Use the corrected text in a session draft and explicitly submit it for assessment.
@@ -130,8 +135,17 @@ Milestone 4 is complete when a real voice-based learning session succeeds on mac
 
 #### Startup dependency check (implementation required)
 
-- [ ] Implement a startup dependency check with actionable messages for required application dependencies and configured services, including FFmpeg, the Whisper executable/model and the oMLX endpoint/model when applicable. Print the local application URL and preserve text/manual fallback when optional services are unavailable.
-- [ ] Verify startup with valid configuration, missing speech dependencies and an unavailable model server.
+- [x] Implement a startup dependency check with actionable messages for required application dependencies and configured services, including FFmpeg, the Whisper executable/model and the oMLX endpoint/model when applicable. Print the local application URL and preserve text/manual fallback when optional services are unavailable.
+- [x] Verify startup with valid configuration, missing speech dependencies and an unavailable model server (automated checks with controlled service availability).
+
+On 2026-12-20, all 51 regression tests passed on macOS, including startup
+diagnostics and existing persistence, restore, deletion, cancellation and retry
+fixtures. Startup tests simulate service availability; live oMLX acceptance
+remains pending. The current local model provider is `mock`. Remaining checks
+and execution instructions are in the [shared acceptance worksheet](docs/MILESTONE_4_ACCEPTANCE.md).
+No third-party artifacts were installed. A fresh advisory scan remains pending:
+`pip-audit` is absent from the application environment and PATH. The worksheet
+includes the approved-tool prerequisite and audit commands.
 
 #### Live oMLX integration
 

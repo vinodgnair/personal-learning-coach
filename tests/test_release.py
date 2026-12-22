@@ -222,3 +222,33 @@ def test_cancellation_rejects_an_inflight_result_and_allows_retry(tmp_path):
         assert client.post(path + "/submit", json=body).status_code == 200
         with Database(tmp_path / "coach.sqlite3").connect() as db:
             assert db.execute("SELECT COUNT(*) FROM assessments").fetchone()[0] == 1
+def test_startup_diagnostics(tmp_path, monkeypatch, capsys):
+    from coach import __main__ as startup
+    from coach.config import Settings, ModelConfig, SpeechConfig
+    from coach.openai_compatible import OpenAICompatibleEvaluator
+    import shutil
+    import uvicorn
+
+    settings = Settings(data_dir=tmp_path)
+    assert "simulated" in " ".join(startup.service_messages(settings))
+    model = tmp_path / "model.bin"
+    model.write_bytes(b"fixture")
+    monkeypatch.setattr(shutil, "which", lambda value: "/fixture/tool")
+    monkeypatch.setattr(OpenAICompatibleEvaluator, "health", lambda self: "ready")
+    configured = Settings(data_dir=tmp_path, model=ModelConfig(
+        provider="openai-compatible", base_url="http://127.0.0.1:8011/v1", model_id="fixture"),
+        speech=SpeechConfig(backend="whisper.cpp", model=str(model)))
+    assert "Configured model is ready." in startup.service_messages(configured)
+    monkeypatch.setattr(OpenAICompatibleEvaluator, "health", lambda self: "unavailable")
+    monkeypatch.setattr(shutil, "which", lambda value: None)
+    model.unlink()
+    messages = " ".join(startup.service_messages(configured))
+    for key in ("speech.ffmpeg", "speech.whisper_cli", "speech.model", "model.base_url", "retry"):
+        assert key in messages
+    monkeypatch.setattr(startup.Settings, "load", lambda: configured)
+    calls = []
+    monkeypatch.setattr(uvicorn, "run", lambda *args, **kwargs: calls.append(kwargs))
+    startup.main()
+    assert calls[0]["host"] == "127.0.0.1"
+    assert "Coach URL: http://127.0.0.1:8000" in capsys.readouterr().out
+

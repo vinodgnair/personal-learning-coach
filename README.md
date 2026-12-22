@@ -8,6 +8,11 @@ Development is in progress. The text workflows are implemented. Live microphone,
 
 ## Run the coach
 
+Startup prints the configured local URL, dependency diagnostics and model
+availability. Missing optional services preserve text entry and manual review.
+See the [milestones 4 and 5 acceptance worksheet](docs/MILESTONE_4_ACCEPTANCE.md)
+for regression commands and target-device release checks.
+
 From the project directory, using Python 3.11 or newer. On macOS:
 
 ```sh
